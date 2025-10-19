@@ -1,0 +1,281 @@
+sunrise-zambia/
+├─ package.json
+├─ index.html
+├─ postcss.config.cjs
+├─ tailwind.config.cjs
+├─ vite.config.js
+├─ src/
+│  ├─ main.jsx
+│  ├─ App.jsx
+│  ├─ components/
+│  │  └─ SunriseZambiaSite.jsx
+│  └─ index.css
+└─ public/
+   └─ (optional images)
+   {
+  "name": "sunrise-zambia",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.23",
+    "tailwindcss": "^3.4.7",
+    "vite": "^5.0.0"
+  }
+}
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}"
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunrise Zambia</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small custom styling */
+body {
+  @apply bg-white text-gray-800;
+}
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+import React from "react";
+import SunriseZambiaSite from "./components/SunriseZambiaSite";
+
+export default function App() {
+  return <SunriseZambiaSite />;
+}
+import React from "react";
+
+// SunriseZambiaSite.jsx
+// Single-file React component styled with Tailwind CSS.
+// Default export a component that can be dropped into a React + Tailwind app.
+
+export default function SunriseZambiaSite() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white via-sky-50 to-amber-50 text-gray-800">
+      <header className="backdrop-blur-sm sticky top-0 z-40 bg-white/60 shadow-sm">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 flex items-center justify-center text-white font-bold">SZ</div>
+            <div>
+              <h1 className="text-lg font-extrabold">Sunrise Zambia</h1>
+              <p className="text-xs text-gray-600">Leaving no one behind, shining light like a shooting star</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex gap-6 items-center text-sm font-medium">
+            <a href="#home" className="hover:underline">Home</a>
+            <a href="#about" className="hover:underline">About</a>
+            <a href="#programs" className="hover:underline">Programs</a>
+            <a href="#get-involved" className="hover:underline">Get Involved</a>
+            <a href="#contact" className="hover:underline">Contact</a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <a href="#donate" className="hidden md:inline-block px-4 py-2 rounded-2xl bg-amber-400 text-white font-semibold shadow">Donate</a>
+            <button className="md:hidden p-2 rounded bg-white/40">☰</button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12" id="home">
+        {/* Hero */}
+        <section className="grid md:grid-cols-2 gap-8 items-center">
+          <div className="space-y-6">
+            <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Sunrise Zambia</h2>
+            <p className="text-lg text-gray-700">We empower children, youth and communities through education, entrepreneurship and health initiatives -- <strong>leaving no one behind</strong> and <strong>shining light like a shooting star</strong>.</p>
+
+            <div className="flex gap-3 items-center">
+              <a href="#get-involved" className="px-5 py-3 rounded-lg bg-amber-400 text-white font-semibold shadow">Get Involved</a>
+              <a href="#programs" className="px-5 py-3 rounded-lg border border-amber-300 text-amber-700">Our Programs</a>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 mt-6">
+              <div className="p-4 rounded-lg bg-white/80 drop-shadow">📚 Education & Skills</div>
+              <div className="p-4 rounded-lg bg-white/80 drop-shadow">⚕️ Health & Wellness</div>
+              <div className="p-4 rounded-lg bg-white/80 drop-shadow">🚀 Entrepreneurship</div>
+              <div className="p-4 rounded-lg bg-white/80 drop-shadow">🌱 Climate Action</div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-amber-50 to-white">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=60" alt="children learning" className="w-full h-80 object-cover" />
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="mt-16 bg-white/70 rounded-2xl p-8 drop-shadow">
+          <h3 className="text-2xl font-bold">About Sunrise Zambia</h3>
+          <p className="mt-4 text-gray-700">Sunrise Zambia is a community-led non-profit working to nurture and empower children and youth across Zambia. We focus on education, entrepreneurship, health and climate awareness -- ensuring that communities can grow sustainably and inclusively.</p>
+
+          <div className="mt-6 grid md:grid-cols-3 gap-4">
+            <div className="p-4 rounded-lg bg-amber-50">
+              <h4 className="font-semibold">Vision</h4>
+              <p className="text-sm text-gray-700 mt-2">A world where every child and community member is included, empowered and inspired -- leaving no one behind and shining light like a shooting star.</p>
+            </div>
+            <div className="p-4 rounded-lg bg-amber-50">
+              <h4 className="font-semibold">Mission</h4>
+              <p className="text-sm text-gray-700 mt-2">To empower vulnerable youth and communities through education, skills training and sustainable opportunities that promote lasting transformation.</p>
+            </div>
+            <div className="p-4 rounded-lg bg-amber-50">
+              <h4 className="font-semibold">Values</h4>
+              <p className="text-sm text-gray-700 mt-2">Inclusiveness · Integrity · Empowerment · Innovation · Service</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Programs */}
+        <section id="programs" className="mt-12">
+          <h3 className="text-2xl font-bold">Our Programs</h3>
+          <p className="mt-2 text-gray-700">We design programs that are practical, scalable and community-owned. Below are some of our flagship areas.</p>
+
+          <div className="mt-6 grid md:grid-cols-3 gap-6">
+            <article className="p-6 bg-white rounded-2xl drop-shadow">
+              <h4 className="font-semibold text-lg">Education & Skills</h4>
+              <p className="mt-3 text-sm text-gray-700">Literacy support, vocational training, mentorship, essay and debate programs to improve learning outcomes and leadership skills.</p>
+            </article>
+
+            <article className="p-6 bg-white rounded-2xl drop-shadow">
+              <h4 className="font-semibold text-lg">Youth Entrepreneurship</h4>
+              <p className="mt-3 text-sm text-gray-700">Business training, startup guidance, access to small grants and incubation for youth-led enterprises.</p>
+            </article>
+
+            <article className="p-6 bg-white rounded-2xl drop-shadow">
+              <h4 className="font-semibold text-lg">Health & Wellness</h4>
+              <p className="mt-3 text-sm text-gray-700">Health education, reproductive health awareness, HIV & hepatitis prevention, and sports-for-health activities.</p>
+            </article>
+
+            <article className="p-6 bg-white rounded-2xl drop-shadow">
+              <h4 className="font-semibold text-lg">Climate & Environment</h4>
+              <p className="mt-3 text-sm text-gray-700">Community climate education, tree-planting, recycling and promotion of sustainable technologies.</p>
+            </article>
+
+            <article className="p-6 bg-white rounded-2xl drop-shadow">
+              <h4 className="font-semibold text-lg">Community Outreach</h4>
+              <p className="mt-3 text-sm text-gray-700">Volunteer mobilization, community service projects and support for vulnerable households.</p>
+            </article>
+
+            <article className="p-6 bg-white rounded-2xl drop-shadow">
+              <h4 className="font-semibold text-lg">Advocacy & Inclusion</h4>
+              <p className="mt-3 text-sm text-gray-700">Promoting inclusion, social justice and community-led decision making.</p>
+            </article>
+          </div>
+        </section>
+
+        {/* Get Involved */}
+        <section id="get-involved" className="mt-12 bg-white/70 rounded-2xl p-8 drop-shadow">
+          <div className="md:flex gap-8 items-center">
+            <div className="md:flex-1">
+              <h3 className="text-2xl font-bold">Get Involved</h3>
+              <p className="mt-3 text-gray-700">There are many ways to join Sunrise Zambia in uplifting communities. Your time, skills and resources can help a child or youth reach their potential.</p>
+
+              <ul className="mt-4 space-y-3 text-gray-700">
+                <li>✅ Volunteer in mentorship, tutoring and community outreach</li>
+                <li>✅ Partner with our projects or sponsor an activity</li>
+                <li>✅ Donate funds, supplies or equipment</li>
+                <li>✅ Advocate for youth-friendly policies and programs</li>
+              </ul>
+
+              <div className="mt-6 flex gap-3">
+                <a href="#contact" className="px-5 py-3 rounded-lg bg-amber-400 text-white font-semibold">Contact Us</a>
+                <a href="#donate" className="px-5 py-3 rounded-lg border border-amber-300 text-amber-700">Donate</a>
+              </div>
+            </div>
+
+            <div className="md:w-80 mt-6 md:mt-0 p-4 rounded-lg bg-amber-50">
+              <h4 className="font-semibold">Volunteer Spotlight</h4>
+              <p className="text-sm text-gray-700 mt-2">Join volunteers who teach, plant trees, lead sports activities and mentor small business ideas. Be the change in your community.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mt-12">
+          <h3 className="text-2xl font-bold">Contact Us</h3>
+          <div className="mt-4 grid md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-2xl bg-white drop-shadow">
+              <h4 className="font-semibold">Head Office</h4>
+              <p className="mt-2 text-sm text-gray-700">Sunrise Community Centre, Samfya District, Luapula Province, Zambia</p>
+              <p className="mt-2 text-sm text-gray-700">P.O. Box ___, Samfya, Zambia</p>
+              <p className="mt-2 text-sm text-gray-700">Email: <a href="mailto:sunrisezambia@gmail.com" className="underline">sunrisezambia@gmail.com</a></p>
+              <p className="mt-2 text-sm text-gray-700">Phone: +260 ___</p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white drop-shadow">
+              <h4 className="font-semibold">Send a Message</h4>
+              <form className="mt-4 grid gap-3">
+                <input className="p-3 rounded border" placeholder="Your name" />
+                <input className="p-3 rounded border" placeholder="Email" />
+                <textarea className="p-3 rounded border" rows={4} placeholder="Message"></textarea>
+                <div className="flex gap-2">
+                  <button type="button" className="px-4 py-2 rounded bg-amber-400 text-white">Send</button>
+                  <button type="reset" className="px-4 py-2 rounded border">Reset</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="mt-12 border-t bg-white/60">
+        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="font-semibold">Sunrise Zambia</p>
+            <p className="text-sm text-gray-600">© {new Date().getFullYear()} Sunrise Zambia. All rights reserved.</p>
+          </div>
+
+          <div className="flex gap-4 items-center">
+            <a href="#" className="text-sm">Facebook</a>
+            <a href="#" className="text-sm">Instagram</a>
+            <a href="#" className="text-sm">Twitter</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+npm run dev
+npm run build
+# and preview locally:
+npm run previous 
